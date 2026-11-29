@@ -10,6 +10,7 @@ from functools import cache
 from pathlib import Path
 
 from app.config import api_error_message
+from mcp.server.mcpserver.exceptions import ToolError
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 MAX_RESULTS = 3
@@ -134,7 +135,7 @@ def make_quiz(lecture: int) -> str:
     """
     candidates = [term for term in load_glossary() if term["lecture"] == lecture]
     if not candidates:
-        return f"第{lecture}回の用語集に該当する用語が見つかりませんでした。"
+        raise ToolError("講義は全13回です。")
 
     term = random.choice(candidates)
     return f"問題：{term['term']}とは何ですか？\n答え：{term['definition']}"
